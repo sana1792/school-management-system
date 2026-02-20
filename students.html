@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Students</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #eef5ff;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            background: #0A4B78;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px 20px;
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+        }
+
+        .sidebar a:hover {
+            background: #05609c;
+        }
+
+        /* Main Area */
+        .main {
+            margin-left: 240px;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #0A4B78;
+        }
+
+        /* Form */
+        .form-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            width: 55%;
+            margin-bottom: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #0A4B78;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #05609c;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #0A4B78;
+            color: white;
+        }
+
+        /* Decorative Banner */
+        .banner {
+            width: 100%;
+            height: 180px;
+            background: url('https://cdn.pixabay.com/photo/2016/03/31/18/36/school-1299369_1280.png');
+            background-size: cover;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>School Panel</h2>
+        <a href="dashboard.html">🏠 Dashboard</a>
+        <a href="students.html">👨‍🎓 Students</a>
+        <a href="attendance.html">🗒️ Attendance</a>
+        <a href="result.html">📄 Results</a>
+    </div>
+
+    <div class="main">
+        <h1>Student Management</h1>
+
+        <div class="banner"></div>
+
+        <div class="form-box">
+            <label>Student Name</label>
+            <input type="text" id="name" placeholder="Enter student name" />
+
+            <label>Roll Number</label>
+            <input type="text" id="roll" placeholder="Enter roll number" />
+
+            <label>Class</label>
+            <select id="classSelect">
+                <option value="">-- Select Class --</option>
+                <option value="Class 1">Class 1</option>
+                <option value="Class 2">Class 2</option>
+                <option value="Class 3">Class 3</option>
+                <option value="Class 4">Class 4</option>
+                <option value="Class 5">Class 5</option>
+            </select>
+
+            <button onclick="addStudent()">Add Student</button>
+        </div>
+
+
+        <h2>Student List</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Roll No</th>
+                    <th>Class</th>
+                </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+        </table>
+    </div>
+
+
+<script>
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    // Add Student
+    function addStudent() {
+        let name = document.getElementById("name").value;
+        let roll = document.getElementById("roll").value;
+        let cls = document.getElementById("classSelect").value;
+
+        if (name === "" || roll === "" || cls === "") {
+            alert("Please fill all fields");
+            return;
+        }
+
+        let student = { name, roll, class: cls };
+        students.push(student);
+
+        localStorage.setItem("students", JSON.stringify(students));
+
+        loadTable();
+
+        // Clear form
+        document.getElementById("name").value = "";
+        document.getElementById("roll").value = "";
+        document.getElementById("classSelect").value = "";
+    }
+
+    // Load Table Data
+    function loadTable() {
+        let table = document.getElementById("studentTable");
+        table.innerHTML = "";
+
+        students.forEach((s) => {
+            let row = `
+            <tr>
+                <td>${s.name}</td>
+                <td>${s.roll}</td>
+                <td>${s.class}</td>
+            </tr>
+            `;
+            table.innerHTML += row;
+        });
+    }
+
+    loadTable();
+</script>
+
+</body>
+</html>

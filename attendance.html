@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attendance</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #eef5ff;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            background: #0A4B78;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px 20px;
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+        }
+
+        .sidebar a:hover {
+            background: #05609c;
+        }
+
+        /* Main Area */
+        .main {
+            margin-left: 240px;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #0A4B78;
+        }
+
+        /* Form */
+        .form-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            width: 50%;
+            margin-bottom: 20px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #0A4B78;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #05609c;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #0A4B78;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>School Panel</h2>
+        <a href="dashboard.html">🏠 Dashboard</a>
+        <a href="students.html">👨‍🎓 Students</a>
+        <a href="attendance.html">🗒️ Attendance</a>
+        <a href="result.html">📄 Results</a>
+    </div>
+
+    <div class="main">
+        <h1>Attendance Management</h1>
+
+        <div class="form-box">
+            <label>Select Student</label>
+            <select id="studentSelect">
+                <option value="">-- Select Student --</option>
+            </select>
+
+            <label>Attendance Status</label>
+            <select id="attendanceStatus">
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+            </select>
+
+            <button onclick="addAttendance()">Save Attendance</button>
+        </div>
+
+        <h2>Attendance Records</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody id="attendanceTable"></tbody>
+        </table>
+    </div>
+
+<script>
+    // Load Students from localStorage
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+    let attendance = JSON.parse(localStorage.getItem("attendance")) || [];
+
+    let select = document.getElementById("studentSelect");
+
+    // Add student names in dropdown
+    students.forEach(stu => {
+        let option = document.createElement("option");
+        option.value = stu.name;
+        option.textContent = stu.name;
+        select.appendChild(option);
+    });
+
+    // Add Attendance
+    function addAttendance() {
+        let name = document.getElementById("studentSelect").value;
+        let status = document.getElementById("attendanceStatus").value;
+
+        if (name === "") {
+            alert("Please select a student");
+            return;
+        }
+
+        let today = new Date().toLocaleDateString();
+
+        let data = { name, attendance: status, date: today };
+        attendance.push(data);
+
+        localStorage.setItem("attendance", JSON.stringify(attendance));
+
+        loadTable();
+    }
+
+    // Load table data
+    function loadTable() {
+        let table = document.getElementById("attendanceTable");
+        table.innerHTML = "";
+
+        attendance.forEach(a => {
+            let row = `<tr>
+                <td>${a.name}</td>
+                <td>${a.attendance}</td>
+                <td>${a.date}</td>
+            </tr>`;
+            table.innerHTML += row;
+        });
+    }
+
+    loadTable();
+</script>
+
+</body>
+</html>
